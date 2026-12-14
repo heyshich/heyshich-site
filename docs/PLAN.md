@@ -56,7 +56,7 @@ Hours are estimates *[speculative; they'll be checked against actual hours in BU
 - [x] Move images into `src/assets/` and let Astro produce optimised AVIF/WebP sizes (current assets total ~61 MB, a known speed risk). Covers: AVIF + WebP; images inside case studies: responsive WebP (AVIF comes with the Phase 3 layout blocks)
 - [x] Recreate the current pages plainly in Astro: no new design yet, just a working, complete site
 - [x] Check every page against the live site: nothing missing, every link works
-- [ ] Self-host fonts as `.woff2` files. Cabinet Grotesk done; HK Grotesk Wide (.otf) and Inter (.ttf) wait for a conversion tool (Shich to approve)
+- [x] Self-host fonts as `.woff2` files (Cabinet Grotesk as supplied; HK Grotesk Wide and Inter converted and trimmed to Latin with fonttools)
 
 ### Phase 2 — Art direction (Weeks 2–3 · ~12 h)
 - [x] Short brief with Shich (Claude Code runs the `art-director` skill): who the site is for, three words it should feel like, what to avoid → `brand.md` (draft 1, 14 Dec)

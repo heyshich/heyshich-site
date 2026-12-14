@@ -133,7 +133,11 @@ Lessons:
   minimum; the new token uses 62%.
 **Before / after:** docs/screenshots/2026-12-14-phase1/ (home, Sea x OpenAI, Garena at 375 / 768 / 1440)
 **Lighthouse (mobile):** not yet: run at "Approve and publish".
-**Not done:** HK Grotesk Wide and Inter still load as large .otf/.ttf files (Inter is ~0.9 MB) until
-converted to .woff2. The old homepage's Cloudflare visitor statistics were not carried over (third-party
+**Fonts (same day, after Shich approved the tool):** installed fonttools for Python (free, open
+source) and converted HK Grotesk Wide (Medium, Bold) and Inter to .woff2, trimmed to Latin letters and
+punctuation. Fonts a page downloads fell from about 935 KB to about 136 KB; Inter alone went from
+875 KB to 98 KB. Only the headline font is preloaded. Every character on the site was checked against
+the trimmed fonts.
+**Not done:** the old homepage's Cloudflare visitor statistics were not carried over (third-party
 script: Shich to decide).
 **Next:** Shich reviews the pages, approves the font tool, then "Approve and publish". Then Phase 2.
