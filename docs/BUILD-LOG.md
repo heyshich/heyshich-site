@@ -103,3 +103,37 @@ shows the Astro starter page. Commits are signed with GitHub's private no-reply 
 Known: the starter page's favicon link ignores the `/heyshich-site/` sub-folder, so the tab icon
 is missing on the test URL. The starter page is replaced in Phase 1.
 **Next:** Phase 1: migrate the 7 case studies into Markdown and rebuild the pages plainly in Astro.
+
+## 2026-12-14 — Phase 1: migrate content
+**Hours:** ~1.5 (Claude working)
+**What changed:** All 7 case studies now live as one text file each in `src/content/work/`, with
+fields for title, client, category, type, role, year, summary, order, cover and results. 97 images
+and one video moved into the project with tidy file names. Astro now builds the homepage, a
+case-study template, a "page not found" page, header and footer, in the current colours and fonts.
+Work is on the branch `phase-1/migrate-content`, not yet published.
+**Decisions:** D14 (new addresses `/work/<project>/`, redirects at launch); D15 proposed
+(content-complete rebuild, not pixel-perfect: the animated headers and device mock-ups become the
+cover image and plain image rows).
+**Art direction given:** none this session.
+**How AI was used:**
+- Instead of retyping, Claude opened each old page in Chrome running out of sight and read its
+  content in reading order (text, images with alt text, stats, captions), then wrote the text files.
+- Claude also read which images sat side by side on each old page, so rows match.
+- Checks run by script: every image accounted for, all 95 text blocks present, 769 internal links
+  and files resolve, no page wider than a 375 px phone, one main heading per page, alt text on every
+  image.
+
+Lessons:
+- **Your local copy of the old site is newer than the live site:** it has unpublished fixes
+  (including the phone sideways-scroll fix). Words and images match, so it was used as the source.
+- **Astro 7 changed how it reads text files** (a new built-in processor called Sätteri), so the usual
+  add-on approach would have needed an extra install. Claude wrote the image-row helper for the new
+  processor instead: nothing installed. This is a write-up-worthy detail: tooling moves fast.
+- **Accessibility fix carried in:** the old grey text (58% black) was just under the contrast
+  minimum; the new token uses 62%.
+**Before / after:** docs/screenshots/2026-12-14-phase1/ (home, Sea x OpenAI, Garena at 375 / 768 / 1440)
+**Lighthouse (mobile):** not yet: run at "Approve and publish".
+**Not done:** HK Grotesk Wide and Inter still load as large .otf/.ttf files (Inter is ~0.9 MB) until
+converted to .woff2. The old homepage's Cloudflare visitor statistics were not carried over (third-party
+script: Shich to decide).
+**Next:** Shich reviews the pages, approves the font tool, then "Approve and publish". Then Phase 2.

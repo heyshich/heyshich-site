@@ -31,6 +31,8 @@ The site has two jobs. It is **the portfolio**, and it is **itself a portfolio p
 | D11 | Position the site for **creative / design lead** roles: lead with ownership and scale (Sea x OpenAI end-to-end, GMAP identity origination, Shopee Serves art direction) | 14 Dec | Shich's choice |
 | D12 | Case studies show a results section **only where real numbers exist**; no "TBC" placeholders | 14 Dec | Shich's choice; unsupported claims read worse than none |
 | D13 | The project's `docs/` folder is the master copy of PLAN and BUILD-LOG; Claude copies both to the wiki (`portfolio-redesign/`) at every "End session", after bringing across any edits Shich made in Obsidian | 14 Dec | Shich reads and edits the plan in Obsidian; one master stops the two copies drifting apart |
+| D14 | Case studies live at `/work/<project>/` (was `/<project>.html`); "Next project" follows the work-list order and wraps from the last to the first | 14 Dec | Cleaner addresses, one template for all 7; old addresses get redirects at launch |
+| D15 | *(Proposed by Claude, for Shich to confirm)* Phase 1 rebuild is **content-complete, not pixel-perfect**: current colours, fonts and layout feel, but the bespoke animated headers and device mock-ups are replaced by the cover image and plain image rows | 14 Dec | They are replaced anyway by the new direction (D1); rebuilding them would be thrown away in Phase 3 |
 
 Add new decisions here as they're made (D9, D10…).
 
@@ -50,11 +52,11 @@ Hours are estimates *[speculative; they'll be checked against actual hours in BU
 - [x] First BUILD-LOG entry
 
 ### Phase 1 — Migrate content as-is (Weeks 1–2 · ~8 h)
-- [ ] Move all 7 case studies' text into Markdown files (`src/content/work/`), one per project, with fields: title, client, category, year, role, summary, order
-- [ ] Move images into `src/assets/` and let Astro produce optimised AVIF/WebP sizes (current assets total ~61 MB, a known speed risk)
-- [ ] Recreate the current pages plainly in Astro: no new design yet, just a working, complete site
-- [ ] Check every page against the live site: nothing missing, every link works
-- [ ] Self-host fonts as `.woff2` files
+- [x] Move all 7 case studies' text into Markdown files (`src/content/work/`), one per project, with fields: title, client, category, year, role, summary, order
+- [x] Move images into `src/assets/` and let Astro produce optimised AVIF/WebP sizes (current assets total ~61 MB, a known speed risk). Covers: AVIF + WebP; images inside case studies: responsive WebP (AVIF comes with the Phase 3 layout blocks)
+- [x] Recreate the current pages plainly in Astro: no new design yet, just a working, complete site
+- [x] Check every page against the live site: nothing missing, every link works
+- [ ] Self-host fonts as `.woff2` files. Cabinet Grotesk done; HK Grotesk Wide (.otf) and Inter (.ttf) wait for a conversion tool (Shich to approve)
 
 ### Phase 2 — Art direction (Weeks 2–3 · ~12 h)
 - [x] Short brief with Shich (Claude Code runs the `art-director` skill): who the site is for, three words it should feel like, what to avoid → `brand.md` (draft 1, 14 Dec)
@@ -93,6 +95,7 @@ Hours are estimates *[speculative; they'll be checked against actual hours in BU
 - [ ] Test on real devices: Shich's phone, plus a friend's iPhone (Safari) if possible
 - [ ] Write the **"How I designed and built this site"** case study page from BUILD-LOG, with before/after screenshots and Lighthouse scores
 - [ ] Final copy read-through
+- [ ] Redirect the old addresses (e.g. `/sea-openai-hackathon.html`) to the new ones (`/work/sea-openai-hackathon/`), so old links and search results still work (D14)
 - [ ] **Launch:** point heyshich.com at the new repo (custom domain + `CNAME` file). Keep the old repo archived as a backup
 - [ ] Update LinkedIn and résumé "Portfolio" line if wording changes
 - [ ] *Optional:* submit to Awwwards for a chance at an Honorable Mention / Site of the Day (paid submission)
