@@ -30,6 +30,7 @@ The site has two jobs. It is **the portfolio**, and it is **itself a portfolio p
 | D10 | Three style-tile directions for Phase 2: **A. Editorial** (Zhenya: serif display + small sans, warm neutral + one accent, discipline tags) · **B. Systematic** (Artemii / Dennis / Juraj: name, role, NAME/SECTOR/YEAR list and email on screen one; mono labels + SINGAPORE clock; ROLE/CREDITS block) · **C. Print-made** (Carter's print-shop idea in flat type and CSS, no 3D: crop marks, proof stamp, print-spec strip, "W/ partner" credits) | 14 Dec | Shich's choice from the D9 shortlist |
 | D11 | Position the site for **creative / design lead** roles: lead with ownership and scale (Sea x OpenAI end-to-end, GMAP identity origination, Shopee Serves art direction) | 14 Dec | Shich's choice |
 | D12 | Case studies show a results section **only where real numbers exist**; no "TBC" placeholders | 14 Dec | Shich's choice; unsupported claims read worse than none |
+| D13 | The project's `docs/` folder is the master copy of PLAN and BUILD-LOG; Claude copies both to the wiki (`portfolio-redesign/`) at every "End session", after bringing across any edits Shich made in Obsidian | 14 Dec | Shich reads and edits the plan in Obsidian; one master stops the two copies drifting apart |
 
 Add new decisions here as they're made (D9, D10…).
 

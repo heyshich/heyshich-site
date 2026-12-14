@@ -29,6 +29,9 @@ write code.** She is the art director and the approver; you are the developer, t
   `main` and push. Confirm the GitHub Action finished and the test URL updated.
 - **"End session":** append an entry to `docs/BUILD-LOG.md` (template inside); tick finished items
   in `docs/PLAN.md`; record any new decision in PLAN's decision table; say what's next.
+  Then copy `docs/PLAN.md` and `docs/BUILD-LOG.md` to the wiki (`SC Wiki/llm-wiki/portfolio-redesign/`)
+  so Obsidian shows the same. First check whether Shich edited the wiki copies since the last sync;
+  if so, bring her edits into the project copy before overwriting (PLAN D13).
 - **"Undo the last change":** revert the last merge on `main` with a new commit (never rewrite history), then publish.
 
 ## Stack (decided — see PLAN D5–D8)
