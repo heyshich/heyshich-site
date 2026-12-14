@@ -132,7 +132,7 @@ Lessons:
 - **Accessibility fix carried in:** the old grey text (58% black) was just under the contrast
   minimum; the new token uses 62%.
 **Before / after:** docs/screenshots/2026-12-14-phase1/ (home, Sea x OpenAI, Garena at 375 / 768 / 1440)
-**Lighthouse (mobile):** not yet: run at "Approve and publish".
+**Lighthouse (mobile):** 100 / 100 / 100 / 100 on all 8 pages (see the publish entry below).
 **Fonts (same day, after Shich approved the tool):** installed fonttools for Python (free, open
 source) and converted HK Grotesk Wide (Medium, Bold) and Inter to .woff2, trimmed to Latin letters and
 punctuation. Fonts a page downloads fell from about 935 KB to about 136 KB; Inter alone went from
@@ -140,4 +140,35 @@ punctuation. Fonts a page downloads fell from about 935 KB to about 136 KB; Inte
 the trimmed fonts.
 **Not done:** the old homepage's Cloudflare visitor statistics were not carried over (third-party
 script: Shich to decide).
-**Next:** Shich reviews the pages, approves the font tool, then "Approve and publish". Then Phase 2.
+**Next:** "Approve and publish", then Phase 2.
+
+## 2026-12-14 — Phase 1: approve and publish
+**Hours:** ~0.5 (Claude working; Shich approved the Lighthouse install)
+**What changed:** Ran the quality checks, fixed two small issues they found, merged Phase 1 into
+`main` and published. Test site: https://heyshich.github.io/heyshich-site/
+**Decisions:** Lighthouse installed as a project dev tool (Shich's choice), so every future publish is
+tested on this PC before anything goes live.
+**Art direction given:** "Approve and publish".
+**How AI was used:** Claude ran the checks in order: a clean build, a keyboard-only pass in the
+browser pane, a reduced-motion test (Chrome told the page "reduce motion is on", then the video and
+transitions were measured), Lighthouse on all 8 pages, then PageSpeed Insights on the live test URL.
+Fixes from the checks:
+- **Keyboard:** the sticky header could partly cover a focused link. Added scroll padding
+  (new token `--space-header`).
+- **Reduced motion:** the Shiseido video played on its own. It now waits for the play button when
+  "reduce motion" is on (`src/scripts/motion/reduced-motion-video.ts`).
+Lessons:
+- **Huge mobile speed gain, before any redesign:** the homepage went from 73 to 100. The main image
+  now shows in 0.9 s instead of 4.3 s, and layout shift fell from 0.248 to 0.001. Most of it comes
+  from Astro resizing images and from trimmed .woff2 fonts.
+- **npm security notice:** 4 "moderate" warnings in `css-what`, part of Astro's build-time SVG
+  tidier. It only processes our own SVG files and is never sent to visitors. npm's suggested fix
+  would downgrade Astro 7 to 5, so it was left alone; recheck when Astro updates.
+**Before / after:** docs/screenshots/2026-12-14-baseline/ → docs/screenshots/2026-12-14-phase1/
+(scores in LIGHTHOUSE.md)
+**Lighthouse (mobile):** all 8 pages 100 / 100 / 100 / 100 locally; live test URL homepage
+100 / 100 / 100 / 100 on PageSpeed Insights (largest image 0.9 s, layout shift 0.001).
+**Still open for Shich:** confirm D15 (content-complete, not pixel-perfect); decide on the old site's
+Cloudflare visitor statistics.
+**Next:** Phase 2, art direction: three style-tile directions (A Editorial, B Systematic,
+C Print-made), starting from `brand.md` and the D9 references.
