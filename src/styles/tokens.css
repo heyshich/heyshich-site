@@ -39,6 +39,7 @@
   --space-gap: clamp(1rem, 2vw, 1.75rem);
   --width-text: 46ch;
   --width-page: 1670px;
+  --space-header: 96px; /* keeps focused items and #anchors clear of the sticky header */
 
   /* Shape */
   --radius: 3px;

@@ -1,7 +1,7 @@
 /* Base styles: page defaults and the shared building blocks.
    Uses only the tokens from tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-header); }
 body {
   margin: 0; background: var(--color-bg); color: var(--color-ink);
   font-family: var(--font-body); font-size: var(--text-base); line-height: 1.5;
