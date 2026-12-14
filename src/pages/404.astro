@@ -1,0 +1,15 @@
+---
+// Shown when a page doesn't exist.
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<BaseLayout title="Page not found — Shich" description="This page doesn't exist.">
+  <section class="shell lost">
+    <h1>Page not found</h1>
+    <p>This page has moved or doesn't exist. <a href={`${base}#work`}>See all work</a>.</p>
+  </section>
+</BaseLayout>
+<style>
+  .lost { padding-block: var(--space-section); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-h1); margin: 0 0 1rem; }
+</style>

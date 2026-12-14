@@ -1,0 +1,99 @@
+---
+// One page per case study, built from its Markdown file in src/content/work/.
+import { Picture } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  // "Next project" wraps from the last back to the first.
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+
+const { project, next } = Astro.props;
+const { title, shortTitle, summary, cover, coverAlt, type, role, year, results } = project.data;
+const { Content } = await render(project);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<BaseLayout title={`${shortTitle} — Case Study — Shich`} description={summary}>
+  <article>
+    <div class="cover">
+      <Picture src={cover} alt={coverAlt} formats={['avif', 'webp']} widths={[800, 1400, 2000]} sizes="100vw"
+        loading="eager" fetchpriority="high" layout="none" />
+    </div>
+
+    <header class="shell intro">
+      <h1>{title}</h1>
+      <dl class="meta">
+        <div><dt>Type</dt><dd>{type.join(' · ')}</dd></div>
+        <div><dt>Role</dt><dd>{role.join(' · ')}</dd></div>
+        <div><dt>Year</dt><dd>{year}</dd></div>
+      </dl>
+    </header>
+
+    <div class="shell prose">
+      <Content />
+    </div>
+
+    {results && (
+      <section class="shell results" aria-label="Results">
+        <ul class="stats">
+          {results.map((r) => <li><span class="n">{r.value}</span> <span class="l">{r.label}</span></li>)}
+        </ul>
+      </section>
+    )}
+
+    <nav class="shell next" aria-label="Next project">
+      <a href={`${base}work/${next.id}/`}>
+        <span><span class="label">Next</span><span class="next-t">{next.data.shortTitle}</span></span>
+        <span class="arrow-box" aria-hidden="true"><Arrow /></span>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .cover { background: var(--color-black); }
+  .cover :global(img) { width: 100%; height: auto; max-height: 80vh; object-fit: contain; margin-inline: auto; }
+
+  .intro { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.75rem clamp(2rem, 5vw, 5rem); padding-block: var(--space-section) var(--space-block); align-items: start; }
+  @media (max-width: 860px) { .intro { grid-template-columns: 1fr; } }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-h1); line-height: 1.08; letter-spacing: -0.015em; margin: 0; }
+  .meta { display: grid; gap: 1rem; margin: 0; }
+  .meta dt { font-family: var(--font-label); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 4px; }
+  .meta dd { margin: 0; color: var(--color-ink-2); }
+
+  /* The Markdown body: text in a readable column, images full width */
+  .prose { display: flow-root; }
+  .prose :global(p), .prose :global(h2) { max-width: var(--width-text); margin-left: auto; margin-right: max(0px, calc(50% - var(--width-text)) ); }
+  .prose :global(p) { font-size: var(--text-body-lg); line-height: 1.62; color: var(--color-ink-2); margin-top: 0; margin-bottom: 1.2rem; }
+  .prose :global(h2) { font-family: var(--font-label); font-weight: 500; font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-muted); margin-top: var(--space-block); margin-bottom: 0.9rem; }
+  .prose :global(a) { text-underline-offset: 3px; }
+  .prose :global(img), .prose :global(video) { width: 100%; height: auto; max-height: 90vh; object-fit: contain; border-radius: var(--radius); }
+  .prose :global(.media-row) { display: grid; gap: var(--space-gap); margin-block: var(--space-block); grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); align-items: start; }
+  .prose :global(.media-row[data-count="2"]) { --cols: 2; }
+  .prose :global(.media-row[data-count="3"]) { --cols: 3; }
+  .prose :global(.media-row[data-count="4"]), .prose :global(.media-row[data-count="5"]) { --cols: 4; }
+  @media (max-width: 720px) {
+    .prose :global(.media-row[data-count="3"]), .prose :global(.media-row[data-count="4"]), .prose :global(.media-row[data-count="5"]) { --cols: 2; }
+    .prose :global(.media-row[data-count="2"]) { --cols: 1; }
+  }
+  .prose :global(figure) { margin: 0; }
+  .prose :global(figcaption) { margin-top: 0.6rem; font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); }
+
+  .results { padding-block: var(--space-block); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; } }
+  .stats .n { display: block; font-family: var(--font-display); font-weight: 500; font-size: var(--text-stat); letter-spacing: -0.02em; line-height: 1; }
+  .stats .l { display: block; margin-top: 0.6rem; color: var(--color-muted); font-size: 15px; max-width: 18ch; }
+
+  .next { margin-top: var(--space-section); }
+  .next a { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--color-line); text-decoration: none; }
+  .next .label { display: block; margin-bottom: 0.6rem; }
+  .next-t { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 3.4vw, 2.8rem); letter-spacing: -0.02em; }
+</style>
+
+<script>
+  import '../../scripts/motion/reduced-motion-video.ts';
+</script>
