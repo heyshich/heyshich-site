@@ -1,0 +1,38 @@
+---
+// One project in the homepage work list: image, name, category chips, arrow.
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Arrow from './Arrow.astro';
+
+interface Props { project: CollectionEntry<'work'>; lead?: boolean; }
+const { project, lead = false } = Astro.props;
+const { shortTitle, cover, coverAlt, category } = project.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<article class:list={['card', { lead }]}>
+  <a href={`${base}work/${project.id}/`} class="card-link">
+    <div class="card-media">
+      <Picture src={cover} formats={['avif', 'webp']} alt={coverAlt} widths={lead ? [800, 1400, 2158] : [480, 800, 1200]}
+        sizes={lead ? '(min-width: 1720px) 1670px, 100vw' : '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw'}
+        loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} layout="none" />
+    </div>
+    <div class="card-row">
+      <h3 class="card-title">{shortTitle}</h3>
+      <span class="arrow-box" aria-hidden="true"><Arrow /></span>
+    </div>
+  </a>
+  <ul class="chips" aria-label="Categories">
+    {category.map((c) => <li class="chip">{c}</li>)}
+  </ul>
+</article>
+
+<style>
+  .card { display: grid; gap: 1rem; align-content: start; }
+  .card-link { display: grid; gap: 1.1rem; text-decoration: none; }
+  .card-media { overflow: hidden; border-radius: var(--radius); background: var(--color-panel); }
+  .card-media :global(img) { width: 100%; height: auto; transition: transform var(--dur-slow) var(--ease); }
+  .card-link:hover .card-media :global(img) { transform: scale(1.02); }
+  .card-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .card-title { font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
+  .lead .card-title { font-size: var(--text-h2); }
+</style>

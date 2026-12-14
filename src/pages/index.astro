@@ -1,16 +1,71 @@
 ---
----
+// Homepage: hero statement, the work list (7 projects, in "order"), and contact.
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Arrow from '../components/Arrow.astro';
+import heroPhoto from '../assets/home/header-photo.jpg';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...rest] = projects;
+---
+<BaseLayout
+  title="Shich — Visual Communications Designer"
+  description="Shich (Shi Chun) — a visual communications designer with over a decade of experience designing within brand systems, building trust for brands both internally and externally. Sea, Shopee, Garena."
+>
+  <section class="hero">
+    <Picture src={heroPhoto} formats={['avif', 'webp']} widths={[800, 1400, 2000, 2800]} sizes="100vw"
+      alt="Portrait of Shich smiling, in a floral blouse, against a soft lilac backdrop"
+      class="hero-photo" loading="eager" fetchpriority="high" layout="none" />
+    <div class="shell hero-text">
+      <h1>Hey, I'm <b>Shich</b> — a visual communications designer with over a decade of experience designing within brand systems, building trust for brands both internally and externally.</h1>
+    </div>
+  </section>
+
+  <section id="work" class="shell section" aria-labelledby="work-title">
+    <div class="sec-head">
+      <span class="sec-mark" aria-hidden="true"><svg viewBox="0 0 52 52" fill="none"><rect x="1" y=".9" width="50.1" height="50.1" stroke="currentColor" stroke-width="2"/><line x1=".9" y1="26" x2="51.1" y2="26" stroke="currentColor" stroke-width="2"/><polyline points="26 51.1 51.1 26 26 .9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 class="sec-title" id="work-title">Selected Work</h2>
+    </div>
+    <div class="work">
+      <ProjectCard project={lead} lead />
+      <div class="grid">
+        {rest.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="shell section contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="sec-title">Ready to build something together?</h2>
+    <a class="email" href="mailto:hello@heyshich.com">
+      <span class="addr">hello@heyshich.com</span>
+      <span class="arrow-box" aria-hidden="true"><Arrow /></span>
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero: photo fills the band; the statement sits on the left */
+  .hero { position: relative; overflow: hidden; background: var(--color-hero); min-height: min(42vw, 720px); display: flex; align-items: center; }
+  .hero :global(.hero-photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+  .hero-text { position: relative; padding-block: clamp(3.5rem, 10vw, 160px); }
+  .hero h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-hero); line-height: 1.2; letter-spacing: -0.02em; margin: 0; max-width: min(1100px, 54vw); }
+  .hero h1 b { font-weight: 700; }
+  /* Narrow screens: statement on the photo's own backdrop colour, portrait below it */
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: stretch; min-height: 0; }
+    .hero-text { order: -1; padding-block: clamp(2rem, 9vw, 3.5rem) 0; }
+    .hero :global(.hero-photo) { position: static; height: clamp(300px, 88vw, 460px); object-position: 72% 15%; }
+    .hero h1 { max-width: 34em; font-size: clamp(1.2rem, 5.6vw, 1.6rem); line-height: 1.25; }
+  }
+  .section { padding-block: var(--space-section) 0; }
+  .work { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(3rem, 5vw, 4.5rem) var(--space-gap); }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .contact { display: grid; gap: var(--space-block); justify-items: start; }
+  .email { display: inline-flex; align-items: stretch; border: var(--border-strong) solid var(--color-ink); text-decoration: none; }
+  .email .addr { display: flex; align-items: center; padding: 0 clamp(1rem, 2.5vw, 2rem); font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); }
+  .email .arrow-box { width: clamp(56px, 6vw, 72px); height: auto; aspect-ratio: 1; border-width: 0 0 0 var(--border-strong); }
+</style>
