@@ -75,7 +75,7 @@ Lessons:
 CLI were already on the PC, so nothing was installed. Refreshed `docs/` with the latest kit (PLAN
 with D9–D12, this log, `brand.md`). Captured the "before" of the live heyshich.com and its
 Lighthouse scores. Pointed the project at the test address and added the automatic publish
-workflow (`.github/workflows/deploy.yml`). Started local version history (Git), nothing committed yet.
+workflow (`.github/workflows/deploy.yml`). Started version history (Git).
 **Decisions:** none new.
 **Art direction given:** none this session.
 **How AI was used:**
@@ -90,11 +90,16 @@ Lessons:
 - **The current site is a strong baseline:** 100 for accessibility, best practices and SEO. The
   homepage on mobile (73 performance, slow main image, layout shift 0.248, sideways scrolling at
   375 px) is the clear thing to beat.
-- **GitHub quirk:** because the account's main site has the custom domain heyshich.com, the test
-  site will probably redirect from `heyshich.github.io/heyshich-site/` to
-  `heyshich.com/heyshich-site/`. The live homepage is not affected, but the test site will sit
-  on the real domain under a sub-folder until launch.
+- **The test site did not redirect,** despite the account's main site using heyshich.com: it is
+  served at `https://heyshich.github.io/heyshich-site/`, and heyshich.com is unaffected.
+- **Signing in to GitHub from a separate PowerShell window was not visible to Claude;** signing in
+  from the app's own Terminal panel worked.
 **Before / after:** docs/screenshots/2026-12-14-baseline/ (scores in BASELINE.md)
 **Lighthouse (mobile), current site:** Home 73 / 100 / 100 / 100 · Case study 98 / 100 / 100 / 100
-**Next:** Shich signs in to GitHub on this PC; then Claude creates the `heyshich-site` repo, makes
-the first commit, publishes, and confirms the test URL. Then Phase 1 (migrate content).
+**Published:** Shich signed in to GitHub. Claude created the public repo
+https://github.com/heyshich/heyshich-site, switched on GitHub Pages (published by GitHub Actions),
+and pushed the first version. The first publish passed (build 12 s, deploy 9 s) and the test URL
+shows the Astro starter page. Commits are signed with GitHub's private no-reply email.
+Known: the starter page's favicon link ignores the `/heyshich-site/` sub-folder, so the tab icon
+is missing on the test URL. The starter page is replaced in Phase 1.
+**Next:** Phase 1: migrate the 7 case studies into Markdown and rebuild the pages plainly in Astro.

@@ -43,8 +43,8 @@ Hours are estimates *[speculative; they'll be checked against actual hours in BU
 - [x] Install/check tools on the PC: Git for Windows, Node.js (LTS), GitHub CLI. Claude Code does it; Shich approves each install
 - [x] Create `C:\Users\heysh\Projects\heyshich-site` and start a fresh Astro project
 - [x] Copy `CLAUDE.md` and the `docs/` files (PLAN, BUILD-LOG) from the wiki kit into the repo
-- [ ] Create GitHub repo `heyshich-site`, push, and turn on GitHub Pages with GitHub Actions as the source
-- [ ] Confirm the test URL works (`https://<username>.github.io/heyshich-site/`)
+- [x] Create GitHub repo `heyshich-site`, push, and turn on GitHub Pages with GitHub Actions as the source
+- [x] Confirm the test URL works (`https://heyshich.github.io/heyshich-site/`)
 - [x] **Baseline:** screenshot the current heyshich.com at 375 / 768 / 1440 px and run Lighthouse on it, for the "before" in the case study
 - [x] First BUILD-LOG entry
 
